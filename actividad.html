@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Actividad | Delegación Física UPV</title>
+    <link rel="preload" as="image" href="./images/logo.png" fetchpriority="high" />
+    <link rel="stylesheet" href="./_next/static/css/4289b209d06cdaaa.css" data-precedence="next" />
+
+    <!-- Estilos propios para la página individual de cada actividad -->
+    <style>
+        .actividad-contenedor {
+            max-width: 56rem;
+            margin: 0 auto;
+            padding-bottom: 5rem;
+        }
+        .boton-volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 0.65rem 1.25rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            backdrop-filter: blur(8px);
+            transition: background-color 0.2s, transform 0.2s;
+            margin-bottom: 1.5rem;
+        }
+        .boton-volver:hover {
+            background-color: rgba(255, 255, 255, 0.35);
+            transform: translateX(-3px);
+        }
+        .actividad-tarjeta {
+            background-color: #ffffff;
+            color: #1f2937;
+            border-radius: 2rem;
+            padding: 1.75rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        @media (min-width: 768px) {
+            .actividad-tarjeta {
+                padding: 3rem;
+            }
+        }
+        .actividad-fecha {
+            display: inline-block;
+            background-color: #d1fae5;
+            color: #047857;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.35rem 0.9rem;
+            border-radius: 9999px;
+            margin-bottom: 1rem;
+        }
+        .actividad-titulo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #111827;
+            line-height: 1.2;
+            margin-bottom: 1.75rem;
+        }
+        @media (min-width: 768px) {
+            .actividad-titulo {
+                font-size: 2.75rem;
+            }
+        }
+        .galeria-visor {
+            position: relative;
+            width: 100%;
+            height: 18rem;
+            background-color: #f3f4f6;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        @media (min-width: 768px) {
+            .galeria-visor {
+                height: 28rem;
+            }
+        }
+        .galeria-visor img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .galeria-flecha {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #111827;
+            border: none;
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .galeria-flecha:hover {
+            background-color: #ffffff;
+            transform: translateY(-50%) scale(1.08);
+        }
+        .galeria-flecha.izq { left: 1rem; }
+        .galeria-flecha.der { right: 1rem; }
+        .galeria-contador {
+            position: absolute;
+            bottom: 0.75rem;
+            right: 0.75rem;
+            background-color: rgba(17, 24, 39, 0.75);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+        }
+        .galeria-miniaturas {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .galeria-miniatura {
+            width: 4.5rem;
+            height: 4.5rem;
+            border-radius: 0.75rem;
+            object-fit: cover;
+            cursor: pointer;
+            border: 3px solid transparent;
+            opacity: 0.6;
+            transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
+        }
+        .galeria-miniatura:hover {
+            opacity: 0.9;
+        }
+        .galeria-miniatura.activa {
+            border-color: #059669;
+            opacity: 1;
+            transform: scale(1.04);
+        }
+        .actividad-descripcion {
+            margin-top: 1.5rem;
+        }
+        .actividad-descripcion p {
+            color: #4b5563;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.15rem;
+        }
+        .actividad-descripcion p:last-child {
+            margin-bottom: 0;
+        }
+        .actividad-error {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+    </style>
+</head>
+<body class="__className_f367f3 min-h-screen w-full bg-gradient-to-br from-emerald-400 to-blue-600 text-white">
+
+    <!-- Cabecera (idéntica al resto de la web) -->
+    <header class="fixed top-8 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+        <div class="flex items-center relative transition-all duration-75 ease-out pointer-events-auto" style="background-color:rgba(255, 255, 255, 0);backdrop-filter:blur(0px);box-shadow:none;border-radius:9999px;padding:0rem 0rem">
+            <div class="flex items-center px-6 py-3 rounded-full transition-all duration-75" style="background-color:rgba(255, 255, 255, 1);box-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)">
+                <a class="flex items-center gap-2 hover:opacity-80 transition-opacity" href="./index.html">
+                    <img alt="Logo" fetchpriority="high" width="135" height="32" decoding="async" data-nimg="1" class="h-8 w-auto object-contain" style="color:transparent" src="./images/logo.png" />
+                </a>
+            </div>
+            <div style="width:40vw;height:1px"></div>
+            <nav class="hidden sm:flex items-center gap-1 sm:gap-2 text-sm font-medium text-gray-800 px-6 py-3 rounded-full transition-all duration-75" style="background-color:rgba(255, 255, 255, 1);box-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)">
+                <a class="px-3 py-2 rounded-full transition-all duration-300 hover:bg-gray-100 hover:text-blue-600" href="./index.html">Inicio</a>
+                <a class="px-3 py-2 rounded-full transition-all duration-300 bg-blue-100 text-blue-700 font-bold" href="./actividades.html">Actividades</a>
+                <a class="px-3 py-2 rounded-full transition-all duration-300 hover:bg-gray-100 hover:text-blue-600" href="./sobre-nosotros.html">Miembros</a>
+                <a class="px-3 py-2 rounded-full transition-all duration-300 hover:bg-gray-100 hover:text-blue-600" href="./blog.html">Blog</a>
+                <a class="px-3 py-2 rounded-full transition-all duration-300 hover:bg-gray-100 hover:text-blue-600" href="./contactanos.html">Contáctanos</a>
+            </nav>
+            <div class="sm:hidden ml-2">
+                <button aria-label="Abrir menú" aria-expanded="false" class="p-2 rounded-full bg-white bg-opacity-90 shadow-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal de la actividad -->
+    <main class="min-h-screen pt-32 px-4">
+        <div class="actividad-contenedor">
+
+            <!-- Botón para regresar al listado -->
+            <a href="./actividades.html" class="boton-volver">
+                ← Volver a Actividades
+            </a>
+
+            <!-- Tarjeta que se rellena automáticamente desde js/actividades.js -->
+            <article id="actividad-detalle" class="actividad-tarjeta">
+                <span id="actividad-fecha" class="actividad-fecha"></span>
+                <h1 id="actividad-titulo" class="actividad-titulo">Cargando actividad...</h1>
+
+                <!-- Galería de fotos -->
+                <div id="galeria-bloque">
+                    <div class="galeria-visor">
+                        <img id="galeria-img" src="" alt="Imagen de la actividad" />
+                        <button id="galeria-prev" class="galeria-flecha izq" aria-label="Foto anterior" style="display:none;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <button id="galeria-next" class="galeria-flecha der" aria-label="Foto siguiente" style="display:none;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                        <span id="galeria-contador" class="galeria-contador" style="display:none;"></span>
+                    </div>
+                    <div id="galeria-miniaturas" class="galeria-miniaturas"></div>
+                </div>
+
+                <!-- Descripción completa -->
+                <div id="actividad-descripcion" class="actividad-descripcion"></div>
+            </article>
+
+            <!-- Aviso por si alguien entra con una dirección incorrecta -->
+            <div id="actividad-no-encontrada" class="actividad-tarjeta actividad-error" style="display:none;">
+                <h1 class="actividad-titulo">No encontramos esta actividad</h1>
+                <p style="color:#4b5563; margin-bottom:1.5rem;">Puede que el enlace esté incompleto o que el evento haya cambiado de dirección.</p>
+                <a href="./actividades.html" style="display:inline-block; background:#2563eb; color:#ffffff; padding:0.75rem 1.5rem; border-radius:9999px; font-weight:700; text-decoration:none;">
+                    Ver todas las actividades
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Pie de página (idéntico al resto de la web) -->
+    <footer class="mb-12">
+        <div class="mx-4 rounded-[2.5rem] bg-white p-4 shadow-2xl">
+            <div class="max-w-6xl mx-auto flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="relative h-24 w-24">
+                        <img alt="Logo Delegación" loading="lazy" decoding="async" data-nimg="fill" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="./images/footer/pegatina.jpeg" />
+                    </div>
+                    <span class="text-sm text-black">Delegación Física UPV</span>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="https://www.instagram.com/estudiantesrsef_upv/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-black hover:text-pink-600">
+                        <svg class="text-black" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm5.5-.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/company/grupo-de-estudiantes-rsef/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-black hover:text-blue-600">
+                        <svg class="text-black" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.7v1.65h.05c.52-.99 1.8-2.03 3.7-2.03 3.95 0 4.7 2.6 4.7 5.98V21H17v-5.2c0-1.24-.02-2.84-1.73-2.84-1.74 0-2.01 1.36-2.01 2.76V21H9z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/main.js" charset="utf-8"></script>
+    <script src="./js/actividades.js" charset="utf-8"></script>
+</body>
+</html>
