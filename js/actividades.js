@@ -18,7 +18,7 @@ const activitiesData = {
         images: ["./images/activities/EUREKA.jpg"]
     },
     "anecoica": {
-        title: "Visita Cámara semi-necoica - CMT",
+        title: "Visita Cámara semi-anecoica - CMT",
         date: "11 de diciembre de 2025",
         description: "<p>Gracias a nuestro profesor Antonio Torregosa, la delegación tuvo la oportunidad de visitar la Cámara Anecóica Acústica de la Universidad de Politécnica de Valencia.</p><p> Pudimos disfrutar de un acercamiento a la ingeniería acústica que se desenvuelve en nuestro entorno, más allá de la teoría del aula.</p><p>Muchas gracias a Antonio por la oportunidad y a todos los asistentes por su interés y participación.</p>",
         images: ["./images/activities/ANECOICA 1.jpeg","./images/activities/ANECOICA 2.jpeg","./images/activities/ANECOICA 3.jpeg","./images/activities/ANECOICA 4.jpeg"]
