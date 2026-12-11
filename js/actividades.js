@@ -34,7 +34,7 @@ const activitiesData = {
         title: "Feria Científica II",
         date: "3 de diciembre de 2026",
         excerpt: "Nueva edición de nuestra feria en la escuela, con experimentos nuevos, divulgación y buen ambiente.",
-        description: "<p>El pasado jueves 3 de diciembre de 2026 celebramos una nueva edición de nuestra Feria Científica, repitiendo la experiencia del curso pasado e incorporando nuevos experimentos para acercar la física a toda la escuela.</p><p>Próximamente añadiremos la crónica completa y las fotos de la jornada.</p>",
+        description: "<p>El pasado jueves 3 de diciembre de 2026 celebramos la segunda edición de nuestra Feria Científica, volviendo a sacar la física de las aulas para compartirla con toda la escuela.</p><p>En esta nueva edición repetimos la experiencia del curso pasado incorporando nuevos experimentos y demostraciones para acercar la física de una forma práctica y cercana. Fue un placer ver de nuevo los pasillos llenos de gente curioseando, preguntando y disfrutando de la jornada.</p><p>Queremos agradecer al profesorado su confianza y apoyo al cedernos material y experimentos, así como a la Escuela Técnica Superior de Ingeniería de Telecomunicación por facilitarnos de nuevo el espacio y las mesas para montar los puestos.</p><p>Y, por supuesto, gracias a todo el equipo de colaboradores y a quienes os pasasteis a vernos: sin vuestro entusiasmo y participación esta segunda edición no habría sido posible. ¡Seguimos trabajando para que la física se viva y se comparta en la UPV!</p>",
         // TEMPORAL: sustituye esta ruta cuando metas las fotos nuevas en images/activities/
         images: ["./images/activities/feria-ii-1.jpg"]
     },
@@ -92,7 +92,7 @@ const activitiesData = {
         title: "Visita Cámara semi-anecoica - CMT",
         date: "11 de diciembre de 2025",
         excerpt: "Visita guiada a las instalaciones con más de 20 años del CMT.",
-        description: "<p>Gracias a nuestro profesor Antonio Torregosa, la delegación tuvo la oportunidad de visitar la Cámara Anecoica Acústica de la Universitat Politècnica de València.</p><p>Pudimos disfrutar de un acercamiento a la ingeniería acústica que se desenvuelve en nuestro entorno, más allá de la teoría del aula.</p><p>Muchas gracias a Antonio por la oportunidad y a todos los asistentes por su interés y participación.</p>",
+        description: "<p>Gracias a nuestro profesor Antonio Torregrosa, la delegación tuvo la oportunidad de visitar la Cámara Anecoica Acústica de la Universitat Politècnica de València.</p><p>Pudimos disfrutar de un acercamiento a la ingeniería acústica que se desenvuelve en nuestro entorno, más allá de la teoría del aula.</p><p>Muchas gracias a Antonio por la oportunidad y a todos los asistentes por su interés y participación.</p>",
         images: ["./images/activities/ANECOICA 1.jpeg", "./images/activities/ANECOICA 2.jpeg", "./images/activities/ANECOICA 3.jpeg", "./images/activities/ANECOICA 4.jpeg"]
     }
 };
@@ -110,13 +110,16 @@ const activitiesData = {
         function createCardHTML(id, item) {
             const isLarge = item.size === 'grande';
             const cover = (item.images && item.images.length > 0) ? item.images[0] : './images/logo.png';
-            const badgeText = isLarge ? `★ ${item.tag || 'Gran evento'}` : (item.tag || 'Actividad');
+            // Los eventos grandes van limpios sin etiqueta; los pequeños mantienen su tipo (Visita, Concurso...)
+            const badgeHTML = isLarge
+                ? ''
+                : `<span class="evento-badge badge-pequeno">${item.tag || 'Actividad'}</span>`;
 
             return `
                 <a href="./actividad.html?id=${encodeURIComponent(id)}" class="evento-card ${isLarge ? 'evento-card-grande' : 'evento-card-pequeno'}">
                     <div class="evento-img-wrap">
                         <img src="${cover}" alt="${item.title}" loading="lazy" decoding="async" />
-                        <span class="evento-badge ${isLarge ? 'badge-grande' : 'badge-pequeno'}">${badgeText}</span>
+                        ${badgeHTML}
                     </div>
                     <div class="evento-body">
                         <span class="evento-fecha">${item.date}</span>
@@ -189,12 +192,10 @@ const activitiesData = {
                 `Aún no hay actividades realizadas en el curso ${year}.`
             );
 
-            // Si hay actividades próximas, las mostramos arriba; si no, mostramos primero las hechas
             listContainer.innerHTML = porHacer.length > 0
                 ? `${seccionPorHacer}<hr class="separador-bloques" />${seccionHechas}`
                 : `${seccionHechas}<hr class="separador-bloques" />${seccionPorHacer}`;
 
-            // Actualizar aspecto de las pestañas de curso
             document.querySelectorAll('.year-tab').forEach((tab) => {
                 if (tab.getAttribute('data-year') === year) {
                     tab.classList.add('activa');
@@ -204,7 +205,6 @@ const activitiesData = {
             });
         }
 
-        // Conectar los botones de cambio de curso
         document.querySelectorAll('.year-tab').forEach((tab) => {
             tab.addEventListener('click', () => {
                 const year = tab.getAttribute('data-year');
@@ -212,8 +212,14 @@ const activitiesData = {
             });
         });
 
-        // Mostrar el curso actual por defecto
-        renderYear('2026-27');
+        // Si venimos del botón "Volver" de un evento, abrimos su curso; si no, 2026-27
+        const listParams = new URLSearchParams(window.location.search);
+        const requestedYear = listParams.get('year');
+        const availableYears = Array.from(document.querySelectorAll('.year-tab'))
+            .map((tab) => tab.getAttribute('data-year'));
+        const initialYear = availableYears.includes(requestedYear) ? requestedYear : '2026-27';
+
+        renderYear(initialYear);
     }
 
     // ------------------------------------------------------------------------
@@ -231,6 +237,12 @@ const activitiesData = {
         detailContainer.style.display = 'none';
         if (notFoundContainer) notFoundContainer.style.display = 'block';
         return;
+    }
+
+    // Hacer que el botón "← Volver a Actividades" devuelva al curso de este evento
+    const backBtn = document.getElementById('boton-volver');
+    if (backBtn && data.year) {
+        backBtn.href = `./actividades.html?year=${encodeURIComponent(data.year)}`;
     }
 
     document.title = `${data.title} | Delegación Física UPV`;
